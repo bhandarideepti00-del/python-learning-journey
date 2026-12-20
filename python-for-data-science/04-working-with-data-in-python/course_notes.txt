@@ -1,0 +1,4 @@
+Python is a programming language.
+Python is widely used in Data Science.
+The open() function allows us to read and write files.
+Pandas is a powerful library for data manipulation.

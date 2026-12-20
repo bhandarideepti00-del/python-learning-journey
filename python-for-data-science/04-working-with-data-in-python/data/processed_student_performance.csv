@@ -1,0 +1,9 @@
+name,age,subject,marks,attendance,performance,adjusted_marks
+Alice,20,Python,85,92,Good,90
+Bob,21,Python,72,85,Needs Improvement,77
+Charlie,20,Mathematics,90,96,Excellent,95
+Deepti,20,Python,95,98,Excellent,100
+Emma,22,Mathematics,78,88,Needs Improvement,83
+Frank,21,Mathematics,88,91,Good,93
+Grace,20,Python,65,80,Needs Improvement,70
+Henry,22,Mathematics,82,89,Good,87
