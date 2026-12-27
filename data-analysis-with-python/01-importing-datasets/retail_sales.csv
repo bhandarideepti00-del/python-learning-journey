@@ -1,0 +1,11 @@
+Order_ID,Product,Category,City,Quantity,Unit_Price,Revenue
+101,Laptop,Electronics,Kathmandu,2,90000,180000
+102,Phone,Electronics,Pokhara,3,30000,90000
+103,Tablet,Electronics,Kathmandu,1,45000,45000
+104,Laptop,Electronics,Chitwan,1,90000,90000
+105,Phone,Electronics,Pokhara,2,30000,60000
+106,Tablet,Electronics,Kathmandu,4,45000,180000
+107,Laptop,Electronics,Chitwan,1,90000,90000
+108,Phone,Electronics,Kathmandu,2,30000,60000
+109,Tablet,Electronics,Pokhara,3,45000,135000
+110,Laptop,Electronics,Kathmandu,1,90000,90000
