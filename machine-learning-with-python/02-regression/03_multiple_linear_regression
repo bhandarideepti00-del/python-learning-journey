@@ -1,0 +1,247 @@
+
+# ============================================================
+# Module 2: Regression
+# File 3: Multiple Linear Regression
+# ============================================================
+
+# Import Pandas for creating and handling the dataset.
+import pandas as pd
+
+# Import Matplotlib for visualizing actual and predicted values.
+import matplotlib.pyplot as plt
+
+# Import train_test_split to divide the dataset.
+from sklearn.model_selection import train_test_split
+
+# Import LinearRegression to create the regression model.
+from sklearn.linear_model import LinearRegression
+
+# Import regression evaluation metrics.
+from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import mean_squared_error
+from sklearn.metrics import r2_score
+
+
+# ------------------------------------------------------------
+# 1. Create a dataset
+# ------------------------------------------------------------
+
+# Each row represents one student's academic information.
+#
+# Independent variables:
+# - Study_Hours
+# - Attendance
+# - Previous_Score
+#
+# Dependent variable:
+# - Final_Score
+
+data = {
+    "Study_Hours": [
+        2, 3, 4, 5, 6, 7, 8, 9, 10, 3,
+        4, 5, 6, 7, 8, 9, 2, 5, 7, 10
+    ],
+
+    "Attendance": [
+        60, 65, 70, 75, 80, 85, 90, 95, 98, 68,
+        72, 78, 82, 88, 92, 96, 55, 76, 86, 99
+    ],
+
+    "Previous_Score": [
+        40, 45, 50, 55, 60, 65, 70, 75, 80, 48,
+        52, 58, 63, 68, 73, 78, 35, 57, 67, 85
+    ],
+
+    "Final_Score": [
+        42, 47, 53, 59, 65, 71, 77, 83, 90, 50,
+        55, 62, 68, 74, 80, 86, 38, 61, 73, 94
+    ]
+}
+
+# Convert the dataset into a Pandas DataFrame.
+df = pd.DataFrame(data)
+
+print("STUDENT PERFORMANCE DATASET")
+print(df)
+
+
+# ------------------------------------------------------------
+# 2. Separate independent and dependent variables
+# ------------------------------------------------------------
+
+# X contains multiple independent variables.
+X = df[[
+    "Study_Hours",
+    "Attendance",
+    "Previous_Score"
+]]
+
+# y contains the dependent variable to be predicted.
+y = df["Final_Score"]
+
+
+# ------------------------------------------------------------
+# 3. Split the dataset
+# ------------------------------------------------------------
+
+# Use 80% of the observations for training
+# and 20% for testing.
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+print("\nTraining samples:", len(X_train))
+print("Testing samples:", len(X_test))
+
+
+# ------------------------------------------------------------
+# 4. Create the Multiple Linear Regression model
+# ------------------------------------------------------------
+
+# LinearRegression can handle multiple independent variables.
+model = LinearRegression()
+
+
+# ------------------------------------------------------------
+# 5. Train the model
+# ------------------------------------------------------------
+
+# The model learns the coefficients of all three features
+# and the intercept using the training dataset.
+
+model.fit(X_train, y_train)
+
+
+# ------------------------------------------------------------
+# 6. Display the regression coefficients
+# ------------------------------------------------------------
+
+# Each coefficient represents the estimated change in
+# the predicted final score for a one-unit increase in
+# that feature, while keeping the other features constant.
+
+print("\nREGRESSION MODEL COEFFICIENTS")
+
+for feature, coefficient in zip(X.columns, model.coef_):
+    print(f"{feature}: {coefficient:.4f}")
+
+# Display the intercept.
+print("Intercept:", model.intercept_)
+
+
+# ------------------------------------------------------------
+# 7. Display the regression equation
+# ------------------------------------------------------------
+
+print("\nMULTIPLE LINEAR REGRESSION EQUATION")
+
+equation = (
+    f"Final Score = {model.intercept_:.2f}"
+)
+
+for feature, coefficient in zip(X.columns, model.coef_):
+    equation += f" + ({coefficient:.2f} * {feature})"
+
+print(equation)
+
+
+# ------------------------------------------------------------
+# 8. Predict using testing data
+# ------------------------------------------------------------
+
+# Generate predictions for students in the testing dataset.
+y_pred = model.predict(X_test)
+
+# Compare the actual and predicted examination scores.
+comparison = pd.DataFrame({
+    "Actual_Score": y_test,
+    "Predicted_Score": y_pred
+})
+
+print("\nACTUAL VS PREDICTED SCORES")
+print(comparison)
+
+
+# ------------------------------------------------------------
+# 9. Evaluate the model
+# ------------------------------------------------------------
+
+# Calculate Mean Absolute Error.
+mae = mean_absolute_error(y_test, y_pred)
+
+# Calculate Mean Squared Error.
+mse = mean_squared_error(y_test, y_pred)
+
+# Calculate R-squared.
+r2 = r2_score(y_test, y_pred)
+
+print("\nMODEL EVALUATION")
+
+print("Mean Absolute Error (MAE):", mae)
+print("Mean Squared Error (MSE):", mse)
+print("R-squared (R2):", r2)
+
+
+# ------------------------------------------------------------
+# 10. Predict the score of a new student
+# ------------------------------------------------------------
+
+# Create a new student record.
+# The values must be supplied in the same feature columns
+# used during model training.
+
+new_student = pd.DataFrame({
+    "Study_Hours": [6],
+    "Attendance": [85],
+    "Previous_Score": [70]
+})
+
+# Predict the final examination score.
+predicted_score = model.predict(new_student)
+
+print("\nNEW STUDENT PREDICTION")
+print(new_student)
+
+print("Predicted Final Score:", predicted_score[0])
+
+
+# ------------------------------------------------------------
+# 11. Visualize actual vs. predicted scores
+# ------------------------------------------------------------
+
+# Each point represents one testing observation.
+# A point closer to the diagonal represents a more accurate
+# prediction.
+
+plt.scatter(
+    y_test,
+    y_pred,
+    label="Predictions"
+)
+
+# Find the minimum and maximum values for the reference line.
+minimum = min(y_test.min(), y_pred.min())
+maximum = max(y_test.max(), y_pred.max())
+
+# The diagonal line represents perfect predictions.
+plt.plot(
+    [minimum, maximum],
+    [minimum, maximum],
+    linestyle="--",
+    label="Perfect Prediction"
+)
+
+# Add labels and title.
+plt.xlabel("Actual Final Score")
+plt.ylabel("Predicted Final Score")
+plt.title("Multiple Linear Regression: Actual vs Predicted")
+
+# Display the legend.
+plt.legend()
+
+# Display the graph.
+plt.show()
